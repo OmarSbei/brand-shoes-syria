@@ -63,6 +63,7 @@ export function ImageUploader({
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [dragging, setDragging] = useState(false);
   const { t } = useAdminLang();
 
   const onFile = async (file: File | undefined) => {
@@ -86,7 +87,28 @@ export function ImageUploader({
   return (
     <div className={className}>
       <span className="label">{label}</span>
-      <div className="flex items-start gap-3">
+      <div
+        className={cn(
+          "flex items-start gap-3 rounded-xl border-2 border-dashed p-2 transition-colors",
+          dragging ? "border-accent bg-accent/5" : "border-transparent",
+        )}
+        onDragOver={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!busy) setDragging(true);
+        }}
+        onDragLeave={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setDragging(false);
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setDragging(false);
+          if (!busy) onFile(e.dataTransfer.files?.[0]);
+        }}
+      >
         <ImageSlot src={value} alt={label} className="h-24 w-24 shrink-0 rounded-xl border border-line" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap gap-2">
@@ -114,7 +136,7 @@ export function ImageUploader({
             onChange={(e) => onFile(e.target.files?.[0])}
           />
           <p className="mt-2 text-[11px] leading-relaxed text-muted">
-            {hint || t("JPG, PNG or WEBP. Maximum 8 MB.")}
+            {hint || t("JPG, PNG or WEBP. Maximum 8 MB.")} {t("Drag and drop an image here, or click Upload.")}
           </p>
           {error ? <p className="mt-1 text-xs font-semibold text-red-600 dark:text-red-400">{error}</p> : null}
         </div>

@@ -49,6 +49,7 @@ export function ProductForm({
   const [status, setStatus] = useState<Status>(null);
   const [extraBusy, setExtraBusy] = useState(false);
   const [extraUrl, setExtraUrl] = useState("");
+  const [dragging, setDragging] = useState(false);
   const extraInput = useRef<HTMLInputElement>(null);
 
   const set = <K extends keyof ProductInput>(key: K, value: ProductInput[K]) =>
@@ -260,7 +261,28 @@ export function ProductForm({
 
             <div className="mt-6 border-t border-line pt-5">
               <span className="label">{t("Additional images (gallery)")}</span>
-              <div className="flex flex-wrap items-start gap-3">
+              <div
+                className={cn(
+                  "flex flex-wrap items-start gap-3 rounded-xl border-2 border-dashed p-2 transition-colors",
+                  dragging ? "border-accent bg-accent/5" : extraBusy ? "border-line" : "border-transparent hover:border-line-strong",
+                )}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (!extraBusy) setDragging(true);
+                }}
+                onDragLeave={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setDragging(false);
+                }}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setDragging(false);
+                  if (!extraBusy && form.images.length < 12) onExtraFiles(e.dataTransfer.files);
+                }}
+              >
                 {extraImages.map((img, i) => (
                   <div key={`${img.url}-${i}`} className="relative w-24">
                     <ImageSlot src={img.url} alt={`${t("Product photos")} ${i + 2}`} className="h-28 w-24 rounded-xl border border-line" />
@@ -305,6 +327,7 @@ export function ProductForm({
                 className="hidden"
                 onChange={(e) => onExtraFiles(e.target.files)}
               />
+              <p className="mt-2 text-[11px] text-muted">{t("JPG, PNG or WEBP. Maximum 8 MB. Drag and drop photos into the area above.")}</p>
               <div className="mt-3 flex gap-2">
                 <input
                   value={extraUrl}

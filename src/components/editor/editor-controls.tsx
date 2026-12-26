@@ -355,6 +355,7 @@ function ProductEditModal({ product, onClose }: { product: ProductView; onClose:
   const [isNewArrival, setIsNewArrival] = useState(product.isNewArrival);
   const [images, setImages] = useState<{ url: string }[]>(product.images.map((i) => ({ url: i.url })));
   const [uploading, setUploading] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
@@ -427,7 +428,28 @@ function ProductEditModal({ product, onClose }: { product: ProductView; onClose:
 
         <div>
           <span className="label">{L("Photos", "الصور")} · {images.length} / 12</span>
-          <div className="flex flex-wrap items-start gap-3">
+          <div
+            className={cn(
+              "flex flex-wrap items-start gap-3 rounded-xl border-2 border-dashed p-2 transition-colors",
+              dragging ? "border-accent bg-accent/5" : "border-transparent hover:border-line-strong",
+            )}
+            onDragOver={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              if (!uploading) setDragging(true);
+            }}
+            onDragLeave={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setDragging(false);
+            }}
+            onDrop={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setDragging(false);
+              if (!uploading && images.length < 12) uploadFiles(e.dataTransfer.files);
+            }}
+          >
             {images.map((img, i) => (
               <div key={`${img.url}-${i}`} className="relative w-24">
                 <ImageSlot src={img.url} alt={`${product.nameEn} ${i + 1}`} className="h-28 w-24 rounded-xl border border-line" />
@@ -471,7 +493,7 @@ function ProductEditModal({ product, onClose }: { product: ProductView; onClose:
             className="hidden"
             onChange={(e) => uploadFiles(e.target.files)}
           />
-          <p className="mt-2 text-[11px] text-muted">{L("JPG, PNG or WEBP, max 8 MB.", "JPG أو PNG أو WEBP، حتى 8 ميغابايت.")}</p>
+          <p className="mt-2 text-[11px] text-muted">{L("JPG, PNG or WEBP, max 8 MB. Drag and drop photos here, or click + Upload photo.", "JPG أو PNG أو WEBP، حتى 8 ميغابايت. اسحب وأفلت الصور هنا، أو اضغط + رفع صورة.")}</p>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-3">
