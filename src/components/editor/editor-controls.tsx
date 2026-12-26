@@ -197,13 +197,13 @@ export function EditorBar() {
           <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
           {L("Edit mode is on — click any pencil or dashed text to edit", "وضع التحرير مفعّل — اضغط أي قلم أو نص مؤطر للتعديل")}
         </span>
-        <Link href="/admin" className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold transition-colors hover:bg-white/20">
+        <Link href="/admin" className="rounded-full bg-bg/10 px-3 py-1 text-xs font-bold transition-colors hover:bg-bg/20">
           {L("Admin panel", "لوحة التحكم")}
         </Link>
         <button
           type="button"
           onClick={() => setActive(false)}
-          className="rounded-full bg-accent px-3 py-1 text-xs font-extrabold text-[#1a1408] transition-colors hover:bg-white"
+          className="rounded-full bg-accent px-3 py-1 text-xs font-extrabold text-[#1a1408] transition-colors hover:bg-bg"
         >
           {L("Done editing", "إنهاء التحرير")}
         </button>

@@ -29,7 +29,7 @@ function LoginScreen({ next }: { next: string }) {
   return (
     <div dir={dir} lang={lang} style={lang === "ar" ? { fontFamily: "var(--font-ar)" } : undefined}>
       <div className="grid min-h-[80vh] lg:grid-cols-2">
-        <div className="relative hidden overflow-hidden bg-ink text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
+        <div className="relative hidden overflow-hidden bg-ink text-bg lg:flex lg:flex-col lg:justify-between lg:p-12">
           <div
             aria-hidden
             className="absolute inset-0"
@@ -51,11 +51,11 @@ function LoginScreen({ next }: { next: string }) {
           </div>
           <div className="relative">
             <p className="display text-4xl xl:text-5xl">{t("STORE CONTROL PANEL.")}</p>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/70">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-bg/70">
               {t("Manage products, photos, inventory, orders and website content. Changes appear on the public store immediately.")}
             </p>
           </div>
-          <p className="relative text-xs text-white/50">{t("Authorised access only.")}</p>
+          <p className="relative text-xs text-bg/50">{t("Authorised access only.")}</p>
         </div>
 
         <div className="flex items-center justify-center px-5 py-14">

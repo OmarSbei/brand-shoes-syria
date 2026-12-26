@@ -280,7 +280,7 @@ export function CategoryGrid({ categories }: { categories: CategoryView[] }) {
                     <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-accent">
                       {ar ? "جديد" : "JUST IN"}
                     </span>
-                    <span className="display text-2xl leading-none text-white sm:text-3xl">
+                    <span className="display text-2xl leading-none text-bg sm:text-3xl">
                       {card.name}
                     </span>
                   </div>
@@ -332,7 +332,7 @@ export function EditorialSection() {
   const link = (ar ? settings.editorial_link?.ar : settings.editorial_link?.en) || "/shop";
 
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-white">
+    <section className="relative isolate overflow-hidden bg-black text-white">
       {image ? (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -443,7 +443,7 @@ export function BranchCards({ branches }: { branches: BranchView[] }) {
                       "radial-gradient(100% 120% at 90% 0%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 65%), var(--ink)",
                   }}
                 >
-                  <span className="display text-3xl text-white/95 sm:text-4xl">
+                  <span className="display text-3xl text-bg/95 sm:text-4xl">
                     {ar ? "فرع" : "BRANCH"} {String(i + 1).padStart(2, "0")}
                   </span>
                   <IconMapPin className="h-9 w-9 text-accent" />
