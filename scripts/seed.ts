@@ -44,7 +44,7 @@ async function main() {
   }
   // Use the supplied BS logo image when no logo has been set yet.
   await exec(
-    "UPDATE settings SET value_en = '/images/logo.png', value_ar = '/images/logo.png' WHERE key = 'logo_url' AND (value_en IS NULL OR value_en = '')",
+    "UPDATE settings SET value_en = '/images/logo.svg', value_ar = '/images/logo.svg' WHERE key = 'logo_url' AND (value_en IS NULL OR value_en = '')",
   );
   console.log("settings ok");
 

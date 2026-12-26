@@ -67,7 +67,7 @@ export const DEFAULT_SETTINGS: Record<string, BiText> = {
     en: "Opening hours are pending final confirmation by the store.",
     ar: "ساعات العمل قيد التأكيد النهائي من المتجر.",
   },
-  logo_url: { en: "/images/logo.png", ar: "/images/logo.png" },
+  logo_url: { en: "/images/logo.svg", ar: "/images/logo.svg" },
   exchange_policy: {
     en: "Brand Shoes Syria does not accept ordinary returns or cash refunds. Exchanges can be requested directly through the store.\n\nExchange conditions, time limits and product requirements are set by the store. Please contact the store before visiting a branch so that our team can confirm whether your item is eligible for exchange.\n\nProducts must meet the store's confirmed exchange conditions, including being unused and in their original condition and packaging, unless the store confirms otherwise for your case.\n\nNothing in this policy limits your rights under the consumer protection laws that apply to you, including remedies for defective or incorrectly supplied products.",
     ar: "لا يقبل براند شوز سوريا الإرجاع العادي أو استرداد قيمة المشتريات نقداً. يمكن طلب الاستبدال مباشرة عبر المتجر.\n\nتحدد إدارة المتجر شروط الاستبدال والمهل الزمنية ومتطلبات المنتج. يُرجى التواصل مع المتجر قبل زيارة الفرع ليؤكد لك الفريق إمكانية استبدال المنتج.\n\nيجب أن يستوفي المنتج شروط الاستبدال المعتمدة من المتجر، بما في ذلك أن يكون غير مستخدم وبحالته وتغليفه الأصليين، ما لم يؤكد المتجر خلاف ذلك لحالتك.\n\nلا شيء في هذه السياسة يحد من حقوقك المقررة بموجب قوانين حماية المستهلك المنطبقة عليك، بما في ذلك سبل الانتصاف المتعلقة بالمنتجات المعيبة أو الخاطئة.",

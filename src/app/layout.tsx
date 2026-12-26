@@ -13,7 +13,7 @@ import { getAdmin } from "@/lib/auth";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  icons: { icon: "/images/logo.png", apple: "/images/logo.png" },
+  icons: { icon: "/images/logo.svg", apple: "/images/logo.svg" },
   title: {
     default: "Brand Shoes Syria | براند شوز — Shoes & Sneakers in Damascus",
     template: "%s | Brand Shoes Syria",
